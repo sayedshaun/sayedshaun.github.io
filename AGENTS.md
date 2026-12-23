@@ -22,6 +22,8 @@ Never edit `site/` or the PDFs directly; change the source and rebuild.
   details that are not already public.
 - Do only what was asked. Leave unrelated copy and design alone.
 - Ask before adding a dependency, framework or build step.
+- Keep one `Makefile`, in the root, for the whole repo. Add new build commands
+  there, not in subfolders.
 - Never inflate claims or invent specifics such as metrics, team names, tools or
   model architectures. If a detail is missing, write the conservative version
   and say what you inferred.
@@ -47,7 +49,7 @@ Never edit `site/` or the PDFs directly; change the source and rebuild.
 ## Résumé and CV
 
 - Keep the two separate: résumé files go in `resume/`, CV files in `cv/`. Each
-  folder has its own source, PDF and Makefile.
+  folder has its own source and PDF.
 - Publish only the résumé on the site, never the CV.
 - Keep the résumé to 1 page and the CV to 2. If a change overflows, trim content;
   do not shrink margins or font size.
@@ -64,22 +66,11 @@ Never edit `site/` or the PDFs directly; change the source and rebuild.
 After editing, rebuild from the repo root and commit the PDF with the source:
 
 ```bash
-make -C resume build     # check the page count it prints
-make -C cv build
+make resume     # or: make cv; check the page count it prints
 pdftotext resume/sayed_shaun_resume.pdf - | head -5     # name must read normally
 ```
 
-Do not commit after `make clean` without rebuilding: it deletes the PDF, and the
-deploy needs the résumé.
-
 ## Before finishing
 
-Build the full site from the repo root and check it at <http://localhost:8000>.
-`mkdocs serve` does not show the homepage.
-
-```bash
-.venv/bin/mkdocs build --strict
-cp onepage/index.html site/index.html
-mkdir -p site/files && cp resume/sayed_shaun_resume.pdf site/files/resume.pdf
-python3 -m http.server -d site
-```
+Run `make serve` from the repo root and check the full site at
+<http://localhost:8000>. `mkdocs serve` does not show the homepage.

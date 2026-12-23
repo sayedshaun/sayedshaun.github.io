@@ -21,10 +21,10 @@ LaTeX source for Md Abu Sayed Shaun's resume.
 
 ## Build
 
+From the repo root:
+
 ```bash
-make build
+make resume
 ```
 
-Output: `sayed_shaun_resume.pdf`
-
-Clean build artifacts with `make clean`.
+Output: `resume/sayed_shaun_resume.pdf`

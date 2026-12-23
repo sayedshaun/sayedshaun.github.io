@@ -34,7 +34,7 @@ jobs:
       - name: Use onepage/index.html as the site root
         run: cp onepage/index.html site/index.html
 
-      # The résumé is built locally (`make build` in resume/) and committed.
+      # The résumé is built locally (`make resume`) and committed.
       # Only this PDF is published; the rest of resume/ and cv/ stay off the site.
       - name: Publish the résumé PDF
         run: |

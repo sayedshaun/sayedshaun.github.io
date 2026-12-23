@@ -5,3 +5,17 @@ site/
 *.deb
 __pycache__/
 tectonic-*.tar.gz
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb

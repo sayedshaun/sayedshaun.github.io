@@ -4,8 +4,15 @@ Personal site — [Material for MkDocs](https://squidfunk.github.io/mkdocs-mater
 <https://sayedshaun.github.io>.
 
 ```bash
-.venv/bin/mkdocs serve      # http://127.0.0.1:8000, live-reloads
+make serve      # build the full site and preview it at http://localhost:8000
+make site       # build the site only
+make resume     # rebuild the résumé PDF
+make cv         # rebuild the CV PDF
+make build      # both PDFs and the site
+make clean      # remove build output, keeping the PDFs
 ```
+
+While writing blog posts, `.venv/bin/mkdocs serve` live-reloads, but it does not show the homepage.
 
 Push to `main` and the site rebuilds and deploys itself.
 
@@ -27,7 +34,7 @@ The résumé lives in `resume/` and the academic CV in `cv/`, each with its LaTe
 compiled PDF. To update the résumé on the site:
 
 ```bash
-make -C resume build
+make resume
 ```
 
 Commit the `.tex` and `.pdf` changes and push to `main`. The deploy copies
