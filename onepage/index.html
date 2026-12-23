@@ -266,7 +266,8 @@
   .ptags span:not(:last-child)::after { content: "·"; margin: 0 8px; }
 
   /* ---------- research ---------- */
-  .paper-venue { font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.06em; font-family: "JetBrains Mono", monospace; margin: 4px 0 8px; }
+  .paper-venue { font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.06em; font-family: "JetBrains Mono", monospace; margin: 0; }
+  .paper-meta { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 6px 0 8px; }
 
   /* ---------- contact ---------- */
   .contact-text { font-size: 15px; color: var(--text-2); line-height: 1.65; margin: 0 0 28px; max-width: 420px; }
@@ -557,11 +558,13 @@
               BanSuite: A Unified Toolkit and Software Platform for Low-Resource NLP in Bangla
               <svg class="pname-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"></path></svg>
             </a>
+          </div>
+          <div class="paper-meta">
+            <div class="paper-venue">EACL 2026 · System Demonstrations</div>
             <div class="plinks">
               <a href="https://aclanthology.org/2026.eacl-demo.44/" target="_blank" rel="noopener" class="plink">Read paper ↗</a>
             </div>
           </div>
-          <div class="paper-venue">EACL 2026 · System Demonstrations</div>
           <div class="pdesc">Bangla is one of the world's most widely spoken languages, but its NLP
           tools have mostly covered one task at a time. BanSuite brings POS tagging, NER, shallow
           parsing, and dependency parsing into one open platform, built on a large manually
