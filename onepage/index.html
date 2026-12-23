@@ -108,7 +108,9 @@
   h1.name .ac { color: var(--accent); }
 
   .blurb { font-size: 14.5px; line-height: 1.65; color: var(--text-2); margin: 0; max-width: 340px; }
-  .blurb em { color: var(--text); font-style: normal; font-weight: 500; }
+  .whereabouts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 13px; color: var(--text-dim); }
+  .whereabouts > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .whereabouts svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--accent); }
 
   .resume-btn {
     display: inline-flex;
@@ -226,18 +228,6 @@
   .xtags { display: flex; flex-wrap: wrap; margin-top: 10px; }
   .xtags span { font-size: 11px; color: var(--text-mute); }
   .xtags span:not(:last-child)::after { content: "·"; margin: 0 8px; }
-
-  .note {
-    margin-top: 20px;
-    padding: 12px 16px;
-    border-left: 2px solid var(--accent);
-    background: var(--accent-soft);
-    border-radius: 0 8px 8px 0;
-    font-size: 13px;
-    color: var(--text-dim);
-    line-height: 1.6;
-  }
-  .note strong { color: var(--text-2); }
 
   /* ---------- skills ---------- */
   .skills { display: flex; flex-direction: column; }
@@ -396,8 +386,12 @@
           <span>AI Engineer at <a href="https://synesisitplc.com" target="_blank" rel="noopener">Synesis IT PLC</a></span>
         </div>
         <h1 class="name">Sayed <span class="ac">Shaun</span></h1>
-        <p class="blurb">I build <em>production AI systems</em> — LLM, agentic AI, and the
-        retrieval and serving infrastructure around them. Based in Dhaka, Bangladesh.</p>
+        <p class="blurb">I build AI systems that scale, and the harnesses that keep
+        their agents on track.</p>
+        <div class="whereabouts">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Dhaka, Bangladesh</span>
+          <span title="Local time in Dhaka (GMT+6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span id="dhaka-time">GMT+6</span></span>
+        </div>
         <a class="resume-btn" href="files/resume.pdf?v=dev" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
           Résumé
@@ -447,19 +441,16 @@
     <section id="about">
       <div class="sec-label">About</div>
       <div class="about-text">
-        <p>Hi, this is Shaun. I'm a machine learning engineer who builds and ships AI systems,
-        from language models to the agents and pipelines that put them to work. At my day job I
-        build agentic systems: LLMs that call tools, talk to databases, and hold up under real
-        traffic, while also keeping them cheap to run. In my free time, I work on Bangla NLP to
-        help close the low-resource gap, and I'm gearing up for postgraduate study to go further
-        on both.</p>
+        <p>Hi, this is Shaun. I'm an AI/ML engineer working on language models and agents, with a
+        focus on making them reliable and cheap to run. In my free time, I work on Bangla NLP to
+        help close the low-resource gap. I'm also preparing for postgraduate study to take both
+        further.</p>
       </div>
       <dl class="glance">
-        <div class="glance-row"><dt>Current role</dt><dd>AI Engineer @ Synesis IT PLC</dd></div>
+        <div class="glance-row"><dt>Current role</dt><dd>Artificial Intelligence Engineer</dd></div>
         <div class="glance-row"><dt>Location</dt><dd>Dhaka, Bangladesh</dd></div>
-        <div class="glance-row"><dt>Focus</dt><dd>LLM · agentic AI · speech</dd></div>
-        <div class="glance-row"><dt>Publication</dt><dd>BanSuite (EACL 2026)</dd></div>
-        <div class="glance-row"><dt>Looking for</dt><dd>AI/ML roles, research collaborations, master's programmes</dd></div>
+        <div class="glance-row"><dt>Current focus</dt><dd>Harness System · Agentic AI · Speech</dd></div>
+        <div class="glance-row"><dt>Interested in</dt><dd>AI/ML Engineer roles, Research Collaborations</dd></div>
       </dl>
     </section>
 
@@ -517,7 +508,6 @@
           Identification of Brain Strokes through Machine Learning</span></div>
         </div>
       </div>
-      <p class="note"><strong>Currently preparing for postgraduate study</strong></p>
     </section>
 
     <section id="skills">
@@ -786,8 +776,8 @@
 
     <section id="contact">
       <div class="sec-label">Contact</div>
-      <p class="contact-text">Open to AI/ML engineering roles, research collaborations, and
-      master's programmes. Send me a message, I'll get back to you.</p>
+      <p class="contact-text">Open to AI/ML engineering roles and research collaborations.
+      Send me a message, I'll get back to you.</p>
       <form class="cform" id="contact-form">
         <div>
           <span class="label">Email</span>
@@ -873,6 +863,21 @@
       window.addEventListener("scroll", checkBottom, { passive: true });
       window.addEventListener("resize", checkBottom);
     }
+  }
+
+  // Current time in Dhaka, whatever the visitor's timezone. The markup's
+  // plain "GMT+6" stays if the browser can't format it.
+  var clock = document.getElementById("dhaka-time");
+  if (clock) {
+    var showTime = function () {
+      try {
+        clock.textContent = new Date().toLocaleTimeString("en-US", {
+          timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit"
+        }) + " GMT+6";
+      } catch (e) {}
+    };
+    showTime();
+    setInterval(showTime, 10000);
   }
 
   var form = document.getElementById("contact-form");
