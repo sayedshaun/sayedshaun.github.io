@@ -1,0 +1,448 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    top=1.3 cm,
+    bottom=1.4 cm,
+    left=1.7 cm,
+    right=1.7 cm,
+    footskip=0.8 cm,
+    % showframe % for debugging
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 0, 0} % define primary color
+\definecolor{accentColor}{RGB}{90, 90, 90} % muted grey for footer and secondary text
+\usepackage{enumitem} % for customizing lists
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Md Abu Sayed's Academic CV},
+    pdfauthor={Md Abu Sayed},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor,
+    linkcolor=accentColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page brake right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+\fi
+
+\usepackage[sc]{mathpazo} % Palatino: a classic academic serif
+\linespread{1.0}
+\usepackage[letterspace=90]{microtype} % better justification, protrusion, and letterspacing
+\usepackage{fancyhdr} % for the page-number footer
+
+% Footer: name on the left, "Page x of y" on the right, on every page.
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[R]{\footnotesize\color{accentColor} Page \thepage\ of \pageref{LastPage}}
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0.15cm} % set column seperation
+
+% Section titles: letterspaced small caps over a full-width rule.
+\titleformat{\section}
+    {\needspace{3\baselineskip}\large\scshape\lsstyle}
+    {}{0pt}{}
+    [{\vspace{1pt}\titlerule[0.8pt]}]
+
+\titlespacing{\section}{
+    % left space:
+    0pt
+}{
+    % top space:
+    0.34 cm
+}{
+    % bottom space:
+    0.22 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights
+
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.06 cm,
+        parsep=0.06 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+} % new environment for highlights for bullet entries
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0 cm + 0.00001 cm
+    }{
+        0 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for three column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{\raisebox{0.15ex}{\footnotesize\textbullet}}
+
+    \begin{header}
+        {\fontsize{24 pt}{24 pt}\selectfont\scshape\textls[150]{Md Abu Sayed}}
+
+        \vspace{2 pt}
+
+        \small\color{accentColor}\hypersetup{urlcolor=accentColor}
+        \mbox{Dhaka, Bangladesh}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{tel:+880 1903 248784}{+880 1903 248784}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{mailto:sayedshaun4@gmail.com}{sayedshaun4@gmail.com}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/sayed-shaun}{LinkedIn}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://github.com/sayedshaun}{GitHub}}%
+        \kern 5.0 pt%
+        \AND%
+        \kern 5.0 pt%
+        \mbox{\hrefWithoutArrow{https://sayedshaun.github.io/}{Portfolio}}%
+    \end{header}
+
+    \vspace{-0.15 cm}
+
+    \section{About}
+
+    \begin{onecolentry}
+        AI/ML engineer with a background in machine learning and software engineering, focused on building and deploying AI applications. Experienced in training and fine-tuning language models, optimizing them for efficient inference, and designing end-to-end ML systems, with a published contribution at EACL~2026.
+    \end{onecolentry}
+
+    \vspace{0.15 cm}
+
+    \begin{onecolentry}
+        I am currently seeking postgraduate study opportunities to deepen my technical expertise in machine learning and advance toward building scalable AI systems.
+    \end{onecolentry}
+
+    \section{Education}
+
+        \begin{twocolentry}{
+            January 2020 – April 2024
+        }
+            \textbf{Bachelor of Science\kern 5.0 pt \AND \kern 5.0 pt World University of Bangladesh} \end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{Major:} Computer Science and Engineering \hfill \textit{Dhaka, Bangladesh}
+                \item \textbf{GPA:} 2.73/4.0
+                \item \textbf{Coursework:} Data Structures, Algorithms, OOP, Statistics, Linear Algebra, Calculus, Data Mining, Neural Networks, System Design.
+                \item \textbf{Thesis:} ``Advancement in Neuroimaging: Automated Identification of Brain Strokes through Machine Learning.'' (GPA: 4.0/4.0)
+            \end{highlights}
+        \end{onecolentry}
+
+    \section{Publications}
+
+    \begin{onecolentry}
+        \textbf{[1] BanSuite: A Unified Toolkit and Software Platform for Low-Resource NLP in Bangla}
+        \hfill \href{https://aclanthology.org/2026.eacl-demo.44/}{Link}
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{onecolentry}
+        \textbf{Md. Abu Sayed}, Faisal Ahamed Khan, Jannatul Ferdous Tuli, Nabeel Mohammed, Mohammad Ruhul Amin, and Mohammad Mamun Or Rashid.
+    \end{onecolentry}
+
+    \vspace{0.06 cm}
+
+    \begin{onecolentry}
+        \textit{Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (EACL 2026), System Demonstrations.} Association for Computational Linguistics.
+    \end{onecolentry}
+
+    \vspace{0.10 cm}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item A unified Bangla NLP platform integrating POS tagging, NER, shallow parsing, and dependency parsing over a large manually annotated treebank.
+            \item Reaches $\approx$90\% F1/UAS, outperforming existing Bangla NLP systems and multilingual LLMs; released as both a Python toolkit and a public web application.
+        \end{highlights}
+    \end{onecolentry}
+
+
+    \section{Professional Experience}
+
+
+    \begin{twocolentry}{
+            June 2026 – Present
+        }
+            \textbf{AI Engineer}\kern 5.0 pt \AND \kern 5.0 pt Synesis IT PLC -- Dhaka, Bangladesh
+    \end{twocolentry}
+
+    \vspace{0.02 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Applied optimization techniques, including quantization, to open-source SLMs and LLMs such as Gemma and Qwen, to improve inference speed, reduce model size, and increase deployment efficiency.
+
+            \item Developed and fine-tuned Bangla automatic speech recognition (ASR) and text-to-speech (TTS) models, adapting pretrained models to in-domain audio to improve transcription accuracy and synthesis quality.
+
+            \item Built a hands-free voice bot by combining ASR, LLM reasoning, and TTS into a single real-time pipeline, enabling fully spoken interaction without keyboard input.
+
+            \item Designed and implemented agentic features for \href{https://convay.com/}{\underline{Convay}}, an online meeting platform, that take meeting notes and automatically trigger follow-up actions across email, Jira, Notion, Slack, and more.
+        \end{highlights}
+    \end{onecolentry}
+
+        \vspace{0.22 cm}
+
+    \begin{twocolentry}{
+            September 2024 – June 2026
+        }
+            \textbf{Machine Learning Engineer}\kern 5.0 pt \AND \kern 5.0 pt Giga Tech Limited -- Dhaka, Bangladesh
+    \end{twocolentry}
+
+    \vspace{0.02 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Pretrained and fine-tuned Bangla language models (\href{https://huggingface.co/banglagov/banBERT-Base}{\underline{BERT}}, \href{https://huggingface.co/banglagov/banGPT2-Base}{\underline{GPT-2}}, \href{https://huggingface.co/banglagov/banT5-Base}{\underline{T5}}, LLaMA) on large-scale in-house corpora, and built downstream NLP models for NER, POS tagging, QA, next-word prediction, and WSD, among others.
+
+            \item Contributed to corpus development and syntactic annotation efforts underpinning the BanSuite toolkit and the national Bangla corpus platform.
+
+            \item Developed an agentic RAG-based HR chatbot that automated 90\% of employee query resolution across multiple internal systems (SQL databases and vector stores) using open-source LLMs.
+
+            \item Designed and implemented an AI-powered web crawler to extract both structured and unstructured data from heterogeneous websites using adaptive parsing and LLM-based content understanding.
+        \end{highlights}
+    \end{onecolentry}
+
+        \vspace{0.22 cm}
+
+        \begin{twocolentry}{
+            June 2024 – August 2024
+        }
+            \textbf{Trainee Software Engineer}\kern 5.0 pt \AND \kern 5.0 pt Syntax Solution Limited -- Dhaka, Bangladesh\end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Worked on a recommendation engine, replacing a keyword search methodology with a hybrid architecture that integrates semantic similarity with keyword-based techniques.
+                \item Built a Retrieval Augmented Generation powered chatbot pipeline to automate repetitive customer queries.
+            \end{highlights}
+        \end{onecolentry}
+
+
+    \section{Projects}
+
+        \begin{twocolentry}{
+            \href{https://github.com/sayedshaun/deepharness}{Link}
+        }
+            \textbf{DeepHarness}\end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item An open-source Python framework for building multi-agent LLM systems, where several specialized agents collaborate on a single complex task instead of relying on one monolithic prompt.
+                \item Handles task delegation between agents, shared context passing, and parallel execution, so that independent subtasks run concurrently while results are merged back into a single coherent answer.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.22 cm}
+
+        \begin{twocolentry}{
+            \href{https://github.com/sayedshaun/onecrawler}{Framework Link} \kern 3.0 pt \AND \kern 3.0 pt \href{https://onecrawler.vercel.app/}{App Link}
+        }
+            \textbf{OneCrawler}\end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item An asynchronous Python crawling framework covering the full pipeline from URL discovery and sitemap parsing to link extraction and content scraping, with browser-based rendering for JavaScript-heavy sites and optional LLM-powered extraction into typed, schema-conformant records.
+                \item Built a hosted web application on top of the framework, giving non-programmers a browser interface to configure and run crawls and retrieve structured results without writing code.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.22 cm}
+
+        \begin{twocolentry}{
+            \href{https://corpus.bangla.gov.bd/}{Link}
+        }
+            \textbf{Corpus}\end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item A national-scale, publicly accessible NLP platform giving researchers a single point of access to curated Bangla corpora, annotations, and pretrained models.
+                \item Core contributor, working on corpus development and cleaning, syntactic annotation, low-resource language model training, and the downstream tasks (POS tagging, NER, parsing) exposed through the platform.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.22 cm}
+
+        \begin{twocolentry}{
+            \href{https://github.com/sayedshaun/langtrain}{Link}
+        }
+            \textbf{LangTrain}\end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item A PyTorch-based high-level Python package that lets researchers go from raw text to a trained language model without rewriting boilerplate training code for every experiment.
+                \item Provides memory-efficient tokenization over very large corpora, multi-GPU distributed training, checkpointing, and a built-in evaluation loop, making pretraining experiments straightforward to configure and reproduce.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.22 cm}
+
+        \begin{twocolentry}{
+            \href{https://github.com/sayedshaun/wsd}{Link}
+        }
+            \textbf{WSD \textnormal{--- Word Sense Disambiguation}}\end{twocolentry}
+
+        \vspace{0.02 cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item An end-to-end pipeline for training and evaluating models that resolve which sense of an ambiguous word is intended in context, a core problem in semantic NLP.
+                \item Implements two competing architectures behind a common interface for direct comparison on identical splits; pretrained weights are released so results can be reproduced without retraining.
+            \end{highlights}
+        \end{onecolentry}
+
+
+
+    \section{Technical Skills}
+
+        \begin{onecolentry}
+            \textbf{AI/ML:} PyTorch, LangChain, LangGraph, TensorFlow, Keras, Scikit-Learn, Pandas, Lightning, Transformers, NumPy, Onnx, Matplotlib, Seaborn, VectorDBs, HuggingFace, Weight \& Bias, vLLM, Ollama, llama.cpp, Nvidia Triton, LitServe, Prefect.
+        \end{onecolentry}
+
+        \vspace{0.06 cm}
+
+        \begin{onecolentry}
+            \textbf{Backend/Ops:} Python, FastAPI, Docker, PostgreSQL, MongoDB, JWT Authentication, Redis, Celery, ElasticSearch, CI/CD.
+        \end{onecolentry}
+
+
+    \section{Certifications}
+        \vspace{0.10cm}
+        \begin{onecolentry}
+            \begin{highlightsforbulletentries}
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/verify/F3MRR42W9ZQC}{Link}}
+                          Generative AI with Large Language Models\kern 5.0 pt \AND \kern 5.0 pt DeepLearning.AI\kern 5.0 pt \AND \kern 5.0 pt AWS
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/specialization/QJCRTD63TRC2}{Link}}
+                          Machine Learning Specialization\kern 5.0 pt \AND \kern 5.0 pt DeepLearning.AI\kern 5.0 pt \AND \kern 5.0 pt Stanford Online
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/professional-cert/E6SVAQQYNY4U}{Link}}
+                          DeepLearning.AI TensorFlow Developer\kern 5.0 pt \AND \kern 5.0 pt DeepLearning.AI
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/records/6D4TQ5L6HBJ7}{Link}}
+                          Transformer Models and BERT Model\kern 5.0 pt \AND \kern 5.0 pt Google Cloud
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/verify/TT4CZEV8F5VB}{Link}}
+                          Mathematics for Machine Learning and Data Science\kern 5.0 pt \AND \kern 5.0 pt DeepLearning.AI
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/verify/EELDXXPW2BTN}{Link}}
+                          Data Visualization with Python\kern 5.0 pt \AND \kern 5.0 pt IBM
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.udemy.com/certificate/UC-c37cf3f7-9413-482d-a9a7-9ef3cda1d342/}{Link}}
+                          Master Git and GitHub: Beginner to Expert\kern 5.0 pt \AND \kern 5.0 pt Udemy
+                      \end{twocolentry}
+
+                \item \begin{twocolentry}{\href{https://www.coursera.org/account/accomplishments/records/WRDMXBAPKBVE}{Link}}
+                          Finding Your Professional Voice: Confidence \& Impact\kern 5.0 pt \AND \kern 5.0 pt University of London
+                      \end{twocolentry}
+
+            \end{highlightsforbulletentries}
+        \end{onecolentry}
+
+
+    \section{Other Activities}
+
+        \begin{onecolentry}
+            \begin{highlights}
+                \item \textbf{Sports:} Regular cricket and football player in local and workplace teams.
+                \item \textbf{Community Service:} Volunteer with local community initiatives supporting social impact and civic engagement.
+                \item \textbf{Low-Resource Language NLP:} Build and release small open-source tools for Bangla NLP in my free time, motivated by how few usable resources exist for the language. (\href{https://huggingface.co/SayedShaun}{\underline{Hugging Face}})
+            \end{highlights}
+        \end{onecolentry}
+
+
+\end{document}

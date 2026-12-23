@@ -21,10 +21,16 @@ Patterns the stylesheet expects:
 - `{ .meta }` after a line — the monospace date/issuer line.
 - `<div class="grid cards" markdown>` — Material's card grid; add `stack` for one box per row.
 
-## Résumé
+## Résumé and CV
 
-`docs/files/resume.pdf` is refreshed from
-[sayedshaun/resume.latex](https://github.com/sayedshaun/resume.latex) on every deploy by
-`scripts/fetch_resume.py`. Edit the CV there and push to `main`, and this site catches up on
-the next deploy, or within a day via the cron in the workflow. If GitHub is unreachable the
-committed PDF ships unchanged — it never breaks a deploy.
+The résumé lives in `resume/` and the academic CV in `cv/`, each with its LaTeX source and
+compiled PDF. To update the résumé on the site:
+
+```bash
+make -C resume build
+```
+
+Commit the `.tex` and `.pdf` changes and push to `main`. The deploy copies
+`resume/sayed_shaun_resume.pdf` to `files/resume.pdf`, so commit the rebuilt PDF, not just the
+source. The academic CV is not published on the site. See `AGENTS.md` for the
+page-count and content rules.

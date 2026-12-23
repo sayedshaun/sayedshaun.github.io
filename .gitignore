@@ -3,3 +3,5 @@
 site/
 .venv/
 *.deb
+__pycache__/
+tectonic-*.tar.gz
